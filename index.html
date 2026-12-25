@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Гуляем · Прогулки на время</title>
+<link rel="stylesheet" href="./leaflet.css"><link rel="stylesheet" href="./style.css"><link rel="icon" href="data:,"></head>
+<body><div id="map"></div>
+<main>
+<form id="search"><button aria-label="Найти" data-icon="search"></button><input id="place" aria-label="Город или адрес" placeholder="Город или адрес" autocomplete="off"><button type="button" id="clear" aria-label="Очистить" data-icon="close" hidden></button><div id="matches" hidden></div></form>
+<section id="panel">
+<button id="gps" aria-label="Моё местоположение" title="Моё местоположение" data-icon="gps"></button>
+<div class="brand"><span data-icon="loop"></span> Гуляем <button id="info" aria-label="О приложении" data-icon="info"></button></div>
+<div id="setup">
+<h1>Сколько гуляем?</h1>
+<div class="row"><button id="minus" data-icon="minus" aria-label="На минуту меньше"></button><label><input type="number" inputmode="numeric" min="1" max="1440" id="mins" value="30" aria-label="Минут"> мин</label><button id="plus" data-icon="plus" aria-label="На минуту больше"></button></div>
+<div id="presets"><button>15</button><button>30</button><button>45</button><button>60</button></div>
+<div class="note" id="hint">Коснитесь карты, чтобы выбрать старт</div>
+<button class="primary" id="go">Построить прогулку <span data-icon="arrow"></span></button></div>
+<div id="result" hidden><h1 id="stats"></h1><div id="extra"></div><div id="desc"></div>
+<button class="primary" id="next"><span data-icon="refresh"></span>Другой вариант</button>
+<button id="edit">Изменить время или старт</button></div>
+</section></main>
+<div id="toast" role="status" hidden></div>
+<dialog id="about"><h2>Прогулки на время</h2><p>Выберите старт касанием, поиском или кнопкой геолокации. Число минут можно ввести вручную. Фиолетовая линия возвращается к зелёному маркеру.</p><p>Расчёт для темпа 4,5 км/ч без остановок. Учитываются близость парков, воды и интересных мест, а также повторные участки. Доступность дорожек и переходов сверяйте на месте.</p><p>Геолокация запрашивается только по кнопке. Карта загружает видимый район из OpenStreetMap, поиск отправляет запрос в Nominatim, для загрузки путей координаты района передаются в Overpass (overpass-api.de или maps.mail.ru). Для примера в Астане есть данные из комплекта приложения.</p><p>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ODbL</p><form method="dialog"><button class="primary">Понятно</button></form></dialog>
+<script src="./leaflet.js"></script><script src="./app.js"></script></body></html>
